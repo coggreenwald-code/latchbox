@@ -231,6 +231,7 @@
         <div class="progtext" id="progtext">0 of 0 done</div>
       </div>
       <button class="unlockBtn" id="unlockBtn">Unlock keys</button>
+      <button class="unlockBtn" id="lockBtn" style="display:inline-block;background:var(--accent)">Lock keys</button>
       <div class="override">
         <div class="ovTrack" id="ovTrack">
           <span class="ovLabel" id="ovLabel">slide to override</span>
@@ -568,6 +569,15 @@
       .catch(function(e){ console.warn("Latch open request failed:", e); });
   }
   document.getElementById("unlockBtn").addEventListener("click",function(){openCelebration(false);});
+  document.getElementById("lockBtn").addEventListener("click",function(){
+    fetch("/.netlify/functions/latch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "close" })
+    }).then(function(r){ return r.json(); })
+      .then(function(data){ console.log("Latch close response:", data); })
+      .catch(function(e){ console.warn("Latch close request failed:", e); });
+  });
   document.getElementById("celebrateClose").addEventListener("click",function(){
     document.getElementById("celebrate").classList.remove("open");
   });
